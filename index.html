@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+    <div class="container">
+        <div class="top-controls">
+            <div class="theme-selector">
+                <div class="theme-btn theme-default active" data-theme="default" title="Default Theme"></div>
+                <div class="theme-btn theme-dark-btn" data-theme="dark" title="Dark Theme"></div>
+                <div class="theme-btn theme-blue-btn" data-theme="blue" title="Blue Theme"></div>
+                <div class="theme-btn theme-green-btn" data-theme="green" title="Green Theme"></div>
+                <div class="theme-btn theme-pink-btn" data-theme="pink" title="Pink Theme"></div>
+            </div>
+            <div class="app-controls">
+                <button class="control-btn" id="clearCompletedBtn">
+                    <i class="fas fa-check-circle"></i> Clear Completed
+                </button>
+                <button class="control-btn" id="sortByDateBtn">
+                    <i class="fas fa-sort-amount-down"></i> Sort by Date
+                </button>
+                <button class="control-btn" id="sortByPriorityBtn">
+                    <i class="fas fa-exclamation-circle"></i> Sort by Priority
+                </button>
+            </div>
+        </div>     
+        <div class="header">
+            <h1><i class="fas fa-tasks"></i> Ultimate To-Do App</h1>
+            <p>Advanced task management with subtasks, reminders, tags, and more</p>
+        </div>       
+        <div class="app-container">
+            <div class="app-header">
+                <div class="input-section">
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="Enter a new task...">
+                        <button id="addBtn">Add Task</button>
+                    </div>                    
+                    <div class="task-options">
+                        <select id="prioritySelect" class="priority-select">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                            <option value="urgent">Urgent</option>
+                        </select>                    
+                        <input type="datetime-local" id="dateInput" class="date-input">                
+                        <select id="categorySelect" class="category-select">
+                            <option value="general">General</option>
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="health">Health</option>
+                            <option value="education">Education</option>
+                        </select> 
+                        <select id="reminderSelect" class="reminder-select">
+                            <option value="none">No Reminder</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                            <option value="30">30 minutes before</option>
+                            <option value="60">1 hour before</option>
+                            <option value="1440">1 day before</option>
+                        </select>
+                    </div>        
+                    <div class="task-notes">
+                        <textarea id="notesInput" placeholder="Add notes (optional)..."></textarea>
+                    </div>
+                </div>
+            </div>     
+            <div class="stats-section">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="pendingTasks">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="urgentTasks">0</div>
+                    <div class="stat-label">Urgent</div>
+                </div>
+                <div class="stat-box urgent">
+                    <div class="stat-number" id="overdueTasks">0</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </div>          
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i> All Tasks
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    <i class="fas fa-clock"></i> Pending
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <i class="fas fa-check-circle"></i> Completed
+                </button>
+                <button class="filter-btn" data-filter="urgent">
+                    <i class="fas fa-exclamation-triangle"></i> Urgent
+                </button>
+                <button class="filter-btn" data-filter="today">
+                    <i class="fas fa-calendar-day"></i> Due Today
+                </button>
+                <button class="filter-btn" data-filter="week">
+                    <i class="fas fa-calendar-week"></i> This Week
+                </button>               
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks...">
+                </div>
+            </div>           
+            <div class="tasks-container">
+                <ul class="task-list" id="taskList">
+                </ul>              
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No tasks found</h3>
+                    <p>Add a task using the form above to get started</p>
+                </div>               
+                <div class="export-import">
+                    <button class="export-btn" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Export Tasks
+                    </button>
+                    <button class="import-btn" id="importBtn">
+                        <i class="fas fa-file-import"></i> Import Tasks
+                    </button>
+                    <input type="file" id="importInput" class="import-input" accept=".json">
+                </div>
+            </div>
+        </div>  
+        <footer>
+            <p>Ultimate To-Do App &copy; 2023 | Drag tasks to reorder | Double-click to edit | Click theme buttons to change theme</p>
+        </footer>
+    </div>
+    <div class="modal" id="notesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Task Notes</div>
+                <button class="close-modal" id="closeNotesModal">&times;</button>
+            </div>
+            <textarea class="notes-textarea" id="modalNotesTextarea" placeholder="Add or edit notes for this task..."></textarea>
+            <div class="modal-actions">
+                <button class="modal-btn cancel-btn" id="cancelNotesBtn">Cancel</button>
+                <button class="modal-btn save-btn" id="saveNotesBtn">Save Notes</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
